@@ -1,553 +1,392 @@
-v
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Superfungames</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Superfungames</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #10132b;
-      color: white;
-    }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: #11112b;
+}
 
-    header {
-      background: linear-gradient(90deg, #7138d8, #e44c9a, #ff9b45);
-      padding: 22px;
-      text-align: center;
-    }
+header {
+  background: linear-gradient(90deg, #7928ca, #ff4b91, #ff9f43);
+  padding: 25px 15px;
+  text-align: center;
+}
 
-    header h1 {
-      font-size: 38px;
-      margin-bottom: 15px;
-    }
+header h1 {
+  margin: 0 0 15px;
+  font-size: 38px;
+}
 
-    nav {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 25px;
-    }
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-size: 18px;
-      font-weight: bold;
-      cursor: pointer;
-    }
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 10px 17px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.18);
+}
 
-    nav a:hover {
-      text-decoration: underline;
-    }
+nav a:hover {
+  background: rgba(255,255,255,0.35);
+}
 
-    main {
-      max-width: 1150px;
-      margin: auto;
-      padding: 25px;
-    }
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 25px 18px;
+}
 
-    .hero {
-      background: linear-gradient(135deg, #5c35c9, #d83d9b);
-      padding: 55px 20px;
-      border-radius: 20px;
-      text-align: center;
-      margin-bottom: 35px;
-    }
+.hero {
+  text-align: center;
+  padding: 45px 15px;
+  background: linear-gradient(135deg, #4224a8, #b52c91);
+  border-radius: 20px;
+  margin-bottom: 35px;
+}
 
-    .hero h2 {
-      font-size: 38px;
-      margin-bottom: 15px;
-    }
+.hero h2 {
+  font-size: 34px;
+  margin-top: 0;
+}
 
-    .hero p {
-      font-size: 18px;
-      margin-bottom: 25px;
-    }
+.hero p {
+  font-size: 18px;
+}
 
-    .hero button,
-    .game button,
-    .music-card button {
-      background: #ffb347;
-      color: #24133e;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 9px;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-      margin: 5px;
-    }
+.hero button,
+.game button,
+.music-card button {
+  border: none;
+  border-radius: 20px;
+  padding: 12px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  background: #ffcf4a;
+  color: #24134c;
+}
 
-    button:hover {
-      transform: scale(1.04);
-      background: #ffd078;
-    }
+.hero button {
+  margin: 8px;
+}
 
-    section {
-      margin-bottom: 40px;
-    }
+section {
+  margin-bottom: 40px;
+}
 
-    section h2 {
-      font-size: 30px;
-      margin-bottom: 22px;
-      color: #ffb8e1;
-    }
+section h2 {
+  font-size: 28px;
+  border-bottom: 2px solid #9b70ff;
+  padding-bottom: 10px;
+}
 
-    .games {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 22px;
-    }
+.games,
+.music {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
 
-    .game,
-    .music-card {
-      background: #202548;
-      border-radius: 15px;
-      overflow: hidden;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
-    }
+.game,
+.music-card {
+  background: #222248;
+  border: 1px solid #454579;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+}
 
-    .game img {
-      width: 100%;
-      height: 155px;
-      object-fit: cover;
-      display: block;
-    }
+.game-number,
+.music-number {
+  color: #ffc95b;
+  font-weight: bold;
+  font-size: 13px;
+}
 
-    .game-info {
-      padding: 17px;
-    }
+.game h3,
+.music-card h3 {
+  min-height: 45px;
+}
 
-    .game-number,
-    .music-number {
-      color: #ffb347;
-      font-size: 13px;
-      font-weight: bold;
-      letter-spacing: 1px;
-    }
+.game button,
+.music-card button {
+  margin-top: 10px;
+}
 
-    .game h3,
-    .music-card h3 {
-      font-size: 20px;
-      margin: 10px 0;
-    }
+#about {
+  background: #222248;
+  border-radius: 16px;
+  padding: 25px;
+}
 
-    .game p,
-    .music-card p {
-      color: #d4d8ef;
-      line-height: 1.5;
-    }
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #c6c6e8;
+  background: #0b0b20;
+}
 
-    .music-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 22px;
-    }
+#player {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(0,0,0,0.92);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
 
-    .music-card {
-      padding: 22px;
-    }
+#player.hidden {
+  display: none;
+}
 
-    .music-card button {
-      margin-top: 15px;
-    }
+.player-box {
+  background: #222248;
+  width: 100%;
+  max-width: 900px;
+  padding: 20px;
+  border-radius: 16px;
+  text-align: center;
+}
 
-    #about {
-      background: #202548;
-      padding: 25px;
-      border-radius: 15px;
-    }
+.player-box iframe {
+  width: 100%;
+  height: 500px;
+  border: none;
+  border-radius: 10px;
+}
 
-    #about p {
-      line-height: 1.7;
-      color: #e0e3f5;
-    }
+.close-button {
+  background: #ff647c;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
 
-    footer {
-      background: #090b1d;
-      text-align: center;
-      padding: 25px;
-      color: #bfc4df;
-      margin-top: 40px;
-    }
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 29px;
+  }
 
-    /* Scratch player */
-
-    #player {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.92);
-      z-index: 1000;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 15px;
-    }
-
-    #player.hidden {
-      display: none;
-    }
-
-    .player-box {
-      background: #202548;
-      width: 100%;
-      max-width: 950px;
-      padding: 20px;
-      border-radius: 15px;
-      text-align: center;
-    }
-
-    .player-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      margin-bottom: 15px;
-    }
-
-    .player-top h2 {
-      font-size: 22px;
-    }
-
-    .close-button {
-      background: #ed4c72;
-      color: white;
-      border: none;
-      padding: 10px 15px;
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    #projectFrame {
-      width: 100%;
-      height: 500px;
-      border: none;
-      border-radius: 10px;
-      background: white;
-    }
-
-    @media (max-width: 600px) {
-      header h1 {
-        font-size: 29px;
-      }
-
-      .hero h2 {
-        font-size: 29px;
-      }
-
-      #projectFrame {
-        height: 350px;
-      }
-    }
-  </style>
+  .player-box iframe {
+    height: 380px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <h1>🎮 SUPERFUNGAMES 🎵</h1>
+<header>
+  <h1>🎮 SUPERFUNGAMES 🎵</h1>
+  <nav>
+    <a href="#" onclick="showPage('home'); return false;">Home</a>
+    <a href="#" onclick="showPage('games'); return false;">Games</a>
+    <a href="#" onclick="showPage('music'); return false;">Music 🎵</a>
+    <a href="#" onclick="showPage('about'); return false;">About</a>
+  </nav>
+</header>
 
-    <nav>
-      <a href="#" onclick="showPage('home'); return false;">Home</a>
-      <a href="#" onclick="showPage('games'); return false;">Games</a>
-      <a href="#" onclick="showPage('music'); return false;">Music 🎵</a>
-      <a href="#" onclick="showPage('about'); return false;">About</a>
-    </nav>
-  </header>
+<main>
 
-  <main>
+<div class="hero">
+  <h2>WELCOME TO SUPERFUN!</h2>
+  <p>Play exciting games and enjoy awesome music!</p>
+  <button onclick="showPage('games')">Explore Games</button>
+  <button onclick="showPage('music')">Explore Music</button>
+</div>
 
-    <!-- HERO -->
+<section id="games">
+  <h2>🎮 Games</h2>
 
-    <div class="hero">
-      <h2>WELCOME TO SUPERFUN!</h2>
-      <p>Play awesome games and enjoy amazing music!</p>
+  <div class="games">
 
-      <button onclick="showPage('games')">
-        🎮 EXPLORE GAMES
-      </button>
-
-      <button onclick="showPage('music')">
-        🎵 LISTEN TO MUSIC
-      </button>
+    <div class="game">
+      <div class="game-number">GAME 001</div>
+      <h3>Ball Game</h3>
+      <button onclick="openProject('1444538498', 'Ball Game')">▶ PLAY NOW</button>
     </div>
 
-    <!-- GAMES -->
-
-    <section id="games">
-      <h2>🎮 MY GAMES</h2>
-
-      <div class="games">
-
-        <!-- GAME 001 -->
-        <article class="game">
-          <img src="https://placehold.co/600x350/7138D8/ffffff?text=BALL+GAME" alt="Ball Game">
-          <div class="game-info">
-            <span class="game-number">GAME 001</span>
-            <h3>Ball Game</h3>
-            <p>Play the fun ball game!</p>
-            <button onclick="openProject('1444538498', 'Ball Game')">▶ PLAY NOW</button>
-          </div>
-        </article>
-
-        <!-- GAME 002 -->
-        <article class="game">
-          <img src="https://placehold.co/600x350/2696A8/ffffff?text=PUFFERFISH+GAME" alt="Stay Away From Pufferfish">
-          <div class="game-info">
-            <span class="game-number">GAME 002</span>
-            <h3>Stay Away From Pufferfish</h3>
-            <p>Stay away from the pufferfish!</p>
-            <button onclick="openProject('1444884438', 'Stay Away From Pufferfish Game')">▶ PLAY NOW</button>
-          </div>
-        </article>
-
-        <!-- GAME 003 -->
-        <article class="game">
-          <img src="https://placehold.co/600x350/E6A23C/ffffff?text=CLICKER+GAME" alt="Clicker Game">
-          <div class="game-info">
-            <span class="game-number">GAME 003</span>
-            <h3>Clicker Game</h3>
-            <p>Click and see how many points you can get!</p>
-            <button onclick="openProject('1444533846', 'Clicker Game')">▶ PLAY NOW</button>
-          </div>
-        </article>
-
-        <!-- GAME 004 -->
-        <article class="game">
-          <img src="https://placehold.co/600x350/3979C6/ffffff?text=PING+PONG" alt="Ping Pong Game">
-          <div class="game-info">
-            <span class="game-number">GAME 004</span>
-            <h3>Ping Pong Game (Two Player)</h3>
-            <p>Challenge a friend in ping pong!</p>
-            <button onclick="openProject('1444897445', 'Ping Pong Game (Two Player)')">▶ PLAY NOW</button>
-          </div>
-        </article>
-
-        <!-- GAME 005 -->
-        <article class="game">
-          <img src="https://placehold.co/600x350/35A66F/ffffff?text=CHASE+THE+STARS" alt="Chase the Stars">
-          <div class="game-info">
-            <span class="game-number">GAME 005</span>
-            <h3>⭐ Chase the Stars</h3>
-            <p>Chase the stars and have fun!</p>
-            <button onclick="openProject('1445471524', 'Chase the Stars')">▶ PLAY NOW</button>
-          </div>
-        </article>
-
-        <!-- GAME 006 -->
-        <article class="game">
-          <img src="https://placehold.co/600x350/E65B45/ffffff?text=CATCH+THE+APPLE" alt="Catch the Falling Apple">
-          <div class="game-info">
-            <span class="game-number">GAME 006</span>
-            <h3>🍎 Catch the Falling Apple</h3>
-            <p>Catch the falling apples!</p>
-            <button onclick="openProject('1445476282', 'Catch the Falling Apple')">▶ PLAY NOW</button>
-          </div>
-        </article>
-
-        <!-- GAME 007 -->
-        <article class="game">
-          <img src="https://placehold.co/600x350/4B9BBD/ffffff?text=DONT+LET+THE+CAR+CRASH" alt="Don't Let the Car Crash">
-          <div class="game-info">
-            <span class="game-number">GAME 007</span>
-            <h3>🚗 Don't Let the Car Crash!</h3>
-            <p>Drive carefully and don't crash!</p>
-            <button onclick="openProject('1445485557', &quot;Don't Let the Car Crash!&quot;)">▶ PLAY NOW</button>
-          </div>
-        </article>
-
-        <!-- GAME 008 -->
-        <article class="game">
-          <img src="https://placehold.co/600x350/6AAFE6/ffffff?text=WHACK+A+PENGUIN" alt="Whack a Penguin">
-          <div class="game-info">
-            <span class="game-number">GAME 008</span>
-            <h3>🐧 Whack a Penguin</h3>
-            <p>Play Whack a Penguin and have fun!</p>
-            <button onclick="openProject('1445516851', 'Whack a Penguin')">▶ PLAY NOW</button>
-          </div>
-        </article>
-
-        <!-- GAME 009 -->
-        <article class="game">
-          <img src="https://placehold.co/600x350/E85D75/ffffff?text=DODGE+THE+FALLING+BALL" alt="Dodge the Falling Ball">
-          <div class="game-info">
-            <span class="game-number">GAME 009</span>
-            <h3>🔴 Dodge the Falling Ball</h3>
-            <p>Dodge the falling balls and see how long you can last!</p>
-            <button onclick="openProject('1445524221', 'Dodge the Falling Ball')">▶ PLAY NOW</button>
-          </div>
-        </article>
-
-        <!-- GAME 010 -->
-        <article class="game">
-          <img src="https://placehold.co/600x350/6C63C7/ffffff?text=MAZE" alt="Maze">
-          <div class="game-info">
-            <span class="game-number">GAME 010</span>
-            <h3>🌀 Maze</h3>
-            <p>Find your way through the maze!</p>
-            <button onclick="openProject('1445587341', 'Maze')">▶ PLAY NOW</button>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- MUSIC -->
-
-    <section id="music">
-      <h2>🎵 MY MUSIC</h2>
-
-      <div class="music-list">
-
-        <!-- MUSIC 001 -->
-        <article class="music-card">
-          <span class="music-number">MUSIC 001</span>
-          <h3>🎶 Dance Party</h3>
-          <p>Enjoy the music and dance!</p>
-          <button onclick="openProject('1192264576', 'Dance Party')">▶ PLAY MUSIC</button>
-        </article>
-
-        <!-- MUSIC 002 -->
-        <article class="music-card">
-          <span class="music-number">MUSIC 002</span>
-          <h3>🎶 Dance Party 2</h3>
-          <p>Another fun dance party!</p>
-          <button onclick="openProject('1192495737', 'Dance Party 2')">▶ PLAY MUSIC</button>
-        </article>
-
-        <!-- MUSIC 003 -->
-        <article class="music-card">
-          <span class="music-number">MUSIC 003</span>
-          <h3>🎂 Happy Birthday Ballerina</h3>
-          <p>A fun birthday music project!</p>
-          <button onclick="openProject('1191934494', 'Happy Birthday Ballerina')">▶ PLAY MUSIC</button>
-        </article>
-
-        <!-- MUSIC 004 -->
-        <article class="music-card">
-          <span class="music-number">MUSIC 004</span>
-          <h3>✨ Dance Magic</h3>
-          <p>Enjoy the magic of music and dance!</p>
-          <button onclick="openProject('1445599264', 'Dance Magic')">▶ PLAY MUSIC</button>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-
-    <section id="about">
-      <h2>✨ ABOUT SUPERFUNGAMES</h2>
-      <p>
-        Welcome to Superfungames! This is a place where you can play fun
-        games and enjoy music. Explore the games, try something new,
-        and have an amazing time!
-      </p>
-    </section>
-
-  </main>
-
-  <footer>
-    <p>© 2026 Superfungames | Made for FUN! 🎮</p>
-  </footer>
-
-  <!-- SCRATCH PLAYER -->
-
-  <div id="player" class="hidden">
-    <div class="player-box">
-
-      <div class="player-top">
-        <h2 id="playerTitle">Game</h2>
-        <button class="close-button" onclick="closeProject()">
-          ✖ CLOSE
-        </button>
-      </div>
-
-      <iframe
-        id="projectFrame"
-        src="about:blank"
-        allowtransparency="true"
-        allowfullscreen>
-      </iframe>
-
+    <div class="game">
+      <div class="game-number">GAME 002</div>
+      <h3>Stay Away From Pufferfish Game</h3>
+      <button onclick="openProject('1444884438', 'Stay Away From Pufferfish Game')">▶ PLAY NOW</button>
     </div>
+
+    <div class="game">
+      <div class="game-number">GAME 003</div>
+      <h3>Clicker Game</h3>
+      <button onclick="openProject('1444533846', 'Clicker Game')">▶ PLAY NOW</button>
+    </div>
+
+    <div class="game">
+      <div class="game-number">GAME 004</div>
+      <h3>Ping Pong Game (Two Player)</h3>
+      <button onclick="openProject('1444897445', 'Ping Pong Game (Two Player)')">▶ PLAY NOW</button>
+    </div>
+
+    <div class="game">
+      <div class="game-number">GAME 005</div>
+      <h3>Chase the Stars</h3>
+      <button onclick="openProject('1445471524', 'Chase the Stars')">▶ PLAY NOW</button>
+    </div>
+
+    <div class="game">
+      <div class="game-number">GAME 006</div>
+      <h3>Catch the Falling Apple</h3>
+      <button onclick="openProject('1445476282', 'Catch the Falling Apple')">▶ PLAY NOW</button>
+    </div>
+
+    <div class="game">
+      <div class="game-number">GAME 007</div>
+      <h3>Don't Let the Car Crash!</h3>
+      <button onclick="openProject('1445485557', &quot;Don't Let the Car Crash!&quot;)">▶ PLAY NOW</button>
+    </div>
+
+    <div class="game">
+      <div class="game-number">GAME 008</div>
+      <h3>Whack a Penguin</h3>
+      <button onclick="openProject('1445516851', 'Whack a Penguin')">▶ PLAY NOW</button>
+    </div>
+
+    <div class="game">
+      <div class="game-number">GAME 009</div>
+      <h3>Dodge the Falling Ball</h3>
+      <button onclick="openProject('1445524221', 'Dodge the Falling Ball')">▶ PLAY NOW</button>
+    </div>
+
+    <div class="game">
+      <div class="game-number">GAME 010</div>
+      <h3>Maze</h3>
+      <button onclick="openProject('1445587341', 'Maze')">▶ PLAY NOW</button>
+    </div>
+
+    <div class="game">
+      <div class="game-number">GAME 011</div>
+      <h3>Cat Jump 🐱</h3>
+      <button onclick="openProject('1446767866', 'Cat Jump')">▶ PLAY NOW</button>
+    </div>
+
   </div>
+</section>
 
-  <!-- JAVASCRIPT -->
+<section id="music">
+  <h2>🎵 Music</h2>
 
-  <script>
+  <div class="music">
 
-    function showPage(page) {
-      const games = document.getElementById("games");
-      const music = document.getElementById("music");
-      const about = document.getElementById("about");
-      const hero = document.querySelector(".hero");
+    <div class="music-card">
+      <div class="music-number">MUSIC 001</div>
+      <h3>Dance Party</h3>
+      <button onclick="openProject('1192264576', 'Dance Party')">▶ PLAY MUSIC</button>
+    </div>
 
-      if (page === "home") {
-        games.style.display = "block";
-        music.style.display = "block";
-        about.style.display = "block";
-        hero.style.display = "block";
+    <div class="music-card">
+      <div class="music-number">MUSIC 002</div>
+      <h3>Dance Party 2</h3>
+      <button onclick="openProject('1192495737', 'Dance Party 2')">▶ PLAY MUSIC</button>
+    </div>
 
-      } else if (page === "games") {
-        games.style.display = "block";
-        music.style.display = "none";
-        about.style.display = "none";
-        hero.style.display = "none";
+    <div class="music-card">
+      <div class="music-number">MUSIC 003</div>
+      <h3>Happy Birthday Ballerina</h3>
+      <button onclick="openProject('1191934494', 'Happy Birthday Ballerina')">▶ PLAY MUSIC</button>
+    </div>
 
-      } else if (page === "music") {
-        games.style.display = "none";
-        music.style.display = "block";
-        about.style.display = "none";
-        hero.style.display = "none";
+    <div class="music-card">
+      <div class="music-number">MUSIC 004</div>
+      <h3>Dance Magic</h3>
+      <button onclick="openProject('1445599264', 'Dance Magic')">▶ PLAY MUSIC</button>
+    </div>
 
-      } else if (page === "about") {
-        games.style.display = "none";
-        music.style.display = "none";
-        about.style.display = "block";
-        hero.style.display = "none";
-      }
+  </div>
+</section>
 
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
-    }
+<section id="about">
+  <h2>About Superfungames</h2>
+  <p>Welcome to Superfungames! This is a fun place to play games and enjoy music.</p>
+</section>
 
-    function openProject(projectId, projectName) {
-      const player = document.getElementById("player");
-      const frame = document.getElementById("projectFrame");
-      const title = document.getElementById("playerTitle");
+</main>
 
-      title.textContent = projectName;
+<footer>
+  <p>🎮 Thanks for visiting Superfungames! 🎵</p>
+</footer>
 
-      frame.src =
-        "https://scratch.mit.edu/projects/" +
-        projectId +
-        "/embed?autostart=false";
+<div id="player" class="hidden">
+  <div class="player-box">
+    <h2 id="playerTitle">Project</h2>
+    <button class="close-button" onclick="closeProject()">✖ CLOSE</button>
+    <iframe id="projectFrame" allowtransparency="true" allowfullscreen></iframe>
+  </div>
+</div>
 
-      player.classList.remove("hidden");
-    }
+<script>
+function showPage(page) {
+  const games = document.getElementById("games");
+  const music = document.getElementById("music");
+  const about = document.getElementById("about");
+  const hero = document.querySelector(".hero");
 
-    function closeProject() {
-      const player = document.getElementById("player");
-      const frame = document.getElementById("projectFrame");
+  if (page === "home") {
+    games.style.display = "block";
+    music.style.display = "block";
+    about.style.display = "block";
+    hero.style.display = "block";
+  } else if (page === "games") {
+    games.style.display = "block";
+    music.style.display = "none";
+    about.style.display = "none";
+    hero.style.display = "none";
+  } else if (page === "music") {
+    games.style.display = "none";
+    music.style.display = "block";
+    about.style.display = "none";
+    hero.style.display = "none";
+  } else if (page === "about") {
+    games.style.display = "none";
+    music.style.display = "none";
+    about.style.display = "block";
+    hero.style.display = "none";
+  }
 
-      frame.src = "about:blank";
-      player.classList.add("hidden");
-    }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
-  </script>
+function openProject(projectId, projectName) {
+  document.getElementById("playerTitle").textContent = projectName;
+  document.getElementById("projectFrame").src =
+    "https://scratch.mit.edu/projects/" + projectId + "/embed?autostart=false";
+  document.getElementById("player").classList.remove("hidden");
+}
+
+function closeProject() {
+  document.getElementById("projectFrame").src = "about:blank";
+  document.getElementById("player").classList.add("hidden");
+}
+</script>
 
 </body>
 </html>
